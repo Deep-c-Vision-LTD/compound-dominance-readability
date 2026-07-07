@@ -1,0 +1,262 @@
+{
+  "n_samples": 22943,
+  "n_train_subj": 64,
+  "n_val_subj": 28,
+  "headline": {
+    "honest_mean_over_reps": 50.339831273011,
+    "main_honest": 51.225830834125766,
+    "main_leaky": 82.56063743020266,
+    "main_gap": 31.334806596076895
+  },
+  "battery": [
+    {
+      "name": "Action units (35)",
+      "dim": 35,
+      "honest": 52.65543851949381,
+      "honest_sd": 4.345464369165694,
+      "honest_lo": 44.642857142857146,
+      "honest_hi": 62.72401433691756,
+      "leaky": 59.2305037957212,
+      "gap": 6.5750652762273845,
+      "t_vs_chance": 2.7328453464224727,
+      "p_vs_chance": 0.012820785423218297
+    },
+    {
+      "name": "GoogLeNet / ImageNet (1000)",
+      "dim": 1000,
+      "honest": 49.52527247458122,
+      "honest_sd": 4.594258592374592,
+      "honest_lo": 38.92857142857143,
+      "honest_hi": 57.34767025089605,
+      "leaky": 70.17692452475063,
+      "gap": 20.65165205016941,
+      "t_vs_chance": -0.4621085192673006,
+      "p_vs_chance": 0.6489909371460109
+    },
+    {
+      "name": "FER-ViT + AU (803)",
+      "dim": 803,
+      "honest": 51.225830834125766,
+      "honest_sd": 3.9299052484765893,
+      "honest_lo": 45.0,
+      "honest_hi": 61.42857142857143,
+      "leaky": 82.56063743020266,
+      "gap": 31.334806596076895,
+      "t_vs_chance": 1.394965476627221,
+      "p_vs_chance": 0.1783265206368418
+    },
+    {
+      "name": "FER-ViT + AU (803), RBF",
+      "dim": 803,
+      "honest": 48.52248067685856,
+      "honest_sd": 6.09370570041088,
+      "honest_lo": 32.142857142857146,
+      "honest_hi": 57.85714285714286,
+      "leaky": 74.1311876529268,
+      "gap": 25.60870697606824,
+      "t_vs_chance": -1.0843430277215318,
+      "p_vs_chance": 0.2911117168870854
+    },
+    {
+      "name": "FER-ViT + AU, neutral-ref",
+      "dim": 803,
+      "honest": 50.30618340526174,
+      "honest_sd": 4.562788167090228,
+      "honest_lo": 40.35714285714286,
+      "honest_hi": 59.285714285714285,
+      "leaky": 82.26708074534162,
+      "gap": 31.960897340079875,
+      "t_vs_chance": 0.3001002381332255,
+      "p_vs_chance": 0.7671976563421915
+    },
+    {
+      "name": "FER-ViT + AU, neutral-ref RBF",
+      "dim": 803,
+      "honest": 50.08680174578793,
+      "honest_sd": 5.282640672556361,
+      "honest_lo": 33.92857142857143,
+      "honest_hi": 58.92857142857143,
+      "leaky": 75.39149256540561,
+      "gap": 25.304690819617683,
+      "t_vs_chance": 0.07348393206291759,
+      "p_vs_chance": 0.9421510059677769
+    },
+    {
+      "name": "3D landmarks (204)",
+      "dim": 204,
+      "honest": 51.37889205861556,
+      "honest_sd": 4.22145226550816,
+      "honest_lo": 45.0,
+      "honest_hi": 59.64285714285714,
+      "leaky": 62.442060355103834,
+      "gap": 11.063168296488271,
+      "t_vs_chance": 1.4607751943052558,
+      "p_vs_chance": 0.15960993780988939
+    },
+    {
+      "name": "DINOv2 foundation (768)",
+      "dim": 768,
+      "honest": 48.655670153365996,
+      "honest_sd": 4.164832857692755,
+      "honest_lo": 42.29390681003584,
+      "honest_hi": 57.85714285714286,
+      "leaky": 78.63786937699982,
+      "gap": 29.98219922363382,
+      "t_vs_chance": -1.4435215164532573,
+      "p_vs_chance": 0.16435558585237237
+    },
+    {
+      "name": "DINOv2 foundation (768), RBF",
+      "dim": 768,
+      "honest": 49.13338453661034,
+      "honest_sd": 3.6061011283888016,
+      "honest_lo": 42.142857142857146,
+      "honest_hi": 54.64285714285714,
+      "leaky": 74.68304159608508,
+      "gap": 25.549657059474733,
+      "t_vs_chance": -1.0747402901357694,
+      "p_vs_chance": 0.2952865954812357
+    },
+    {
+      "name": "DINOv2 + AU (803)",
+      "dim": 803,
+      "honest": 51.90835832540901,
+      "honest_sd": 3.6775204019203804,
+      "honest_lo": 45.0,
+      "honest_hi": 57.85714285714286,
+      "leaky": 81.95451408494887,
+      "gap": 30.046155759539857,
+      "t_vs_chance": 2.3207044283500897,
+      "p_vs_chance": 0.030986430153959722
+    }
+  ],
+  "perpair": [
+    {
+      "pair": "Angry/Contempt",
+      "acc": 53.04659498207885,
+      "ntest": 279
+    },
+    {
+      "pair": "Angry/Disgust",
+      "acc": 53.40501792114696,
+      "ntest": 279
+    },
+    {
+      "pair": "Angry/Fear",
+      "acc": 52.5,
+      "ntest": 280
+    },
+    {
+      "pair": "Angry/Happy",
+      "acc": 47.5,
+      "ntest": 280
+    },
+    {
+      "pair": "Angry/Sad",
+      "acc": 51.07142857142857,
+      "ntest": 280
+    },
+    {
+      "pair": "Angry/Surprise",
+      "acc": 46.59498207885305,
+      "ntest": 279
+    },
+    {
+      "pair": "Contempt/Disgust",
+      "acc": 55.00000000000001,
+      "ntest": 280
+    },
+    {
+      "pair": "Contempt/Fear",
+      "acc": 52.85714285714286,
+      "ntest": 280
+    },
+    {
+      "pair": "Contempt/Happy",
+      "acc": 51.78571428571429,
+      "ntest": 280
+    },
+    {
+      "pair": "Contempt/Sad",
+      "acc": 45.0,
+      "ntest": 280
+    },
+    {
+      "pair": "Contempt/Surprise",
+      "acc": 48.92857142857142,
+      "ntest": 280
+    },
+    {
+      "pair": "Disgust/Fear",
+      "acc": 61.42857142857143,
+      "ntest": 280
+    },
+    {
+      "pair": "Disgust/Happy",
+      "acc": 46.785714285714285,
+      "ntest": 280
+    },
+    {
+      "pair": "Disgust/Sad",
+      "acc": 54.285714285714285,
+      "ntest": 280
+    },
+    {
+      "pair": "Disgust/Surprise",
+      "acc": 49.28571428571429,
+      "ntest": 280
+    },
+    {
+      "pair": "Fear/Happy",
+      "acc": 53.92857142857142,
+      "ntest": 280
+    },
+    {
+      "pair": "Fear/Sad",
+      "acc": 45.714285714285715,
+      "ntest": 280
+    },
+    {
+      "pair": "Fear/Surprise",
+      "acc": 51.42857142857142,
+      "ntest": 280
+    },
+    {
+      "pair": "Happy/Sad",
+      "acc": 46.42857142857143,
+      "ntest": 280
+    },
+    {
+      "pair": "Happy/Surprise",
+      "acc": 53.92857142857142,
+      "ntest": 280
+    },
+    {
+      "pair": "Sad/Surprise",
+      "acc": 54.83870967741935,
+      "ntest": 279
+    }
+  ],
+  "au_signature": {
+    "dir_cos_mean": 0.5970122243854261,
+    "dir_cos_sd": 0.3426334331760166,
+    "dir_cos_pos": 19,
+    "n_pairs": 21,
+    "alpha": 0.6134746145634424,
+    "beta": 0.4936299253077734,
+    "alpha_gt_beta": 15,
+    "top_au": [
+      "AU01",
+      "AU25",
+      "AU12",
+      "AU02",
+      "AU07"
+    ]
+  },
+  "permutation": {
+    "observed": 51.225830834125766,
+    "null_mean": 50.034440299417255,
+    "null_sd": 0.6154845059603935,
+    "p_ge_observed": 0.015
+  }
+}
