@@ -36,7 +36,7 @@ y      = np.array([lab(f) for f in fer_fn])
 tr_mask= subj<=73
 pairs  = [(a,b) for a in range(1,8) for b in range(a+1,8)]
 plt.rcParams.update({'font.size':9,'axes.spines.top':False,'axes.spines.right':False,
-                     'savefig.dpi':200,'savefig.bbox':'tight'})
+                     'savefig.dpi':300,'savefig.bbox':'tight'})
 BLUE,RED,ORANGE,GREY='#2c6fbb','#c0392b','#e8a33d','#7f8c8d'
 
 def align(X, fnames):

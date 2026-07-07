@@ -66,5 +66,5 @@ fig.text(0.5, 0.028,
          'Dominant emotion is boxed; the two middle columns swap dominant and complementary. '
          'Appearance also differs across subjects.',
          ha='center', fontsize=7.6, style='italic', color='#333')
-fig.savefig(f'{OUT}/fig1_faces.png', dpi=200, bbox_inches='tight')
+fig.savefig(f'{OUT}/fig1_faces.png', dpi=300, bbox_inches='tight')
 print('wrote fig1_faces.png')

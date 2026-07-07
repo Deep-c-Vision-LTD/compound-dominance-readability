@@ -10,7 +10,7 @@ from matplotlib.patches import FancyArrowPatch
 OUT = os.environ.get('MEFED_OUT', os.path.dirname(os.path.abspath(__file__)))
 R = json.load(open(f'{OUT}/results.json'))
 plt.rcParams.update({'font.size': 9, 'font.family': 'DejaVu Sans', 'axes.spines.top': False,
-                     'axes.spines.right': False, 'savefig.dpi': 200, 'savefig.bbox': 'tight'})
+                     'axes.spines.right': False, 'savefig.dpi': 300, 'savefig.bbox': 'tight'})
 BLUE, RED, GREY, GREEN = '#2c6fbb', '#c0392b', '#7f8c8d', '#27ae60'
 
 # ---------------------------------------------------------------- Fig 1: directional-pair schematic
