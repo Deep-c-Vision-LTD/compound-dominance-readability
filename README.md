@@ -2,45 +2,46 @@
 
 Reproducibility code and features for the paper:
 
-> **Is Emotional Dominance Written on the Face? The Dominant/Complementary Ordering of Compound Expressions Does Not Transfer Across Identities**
-> Hamit Soyel. Submitted to *IEEE Transactions on Affective Computing*.
+> **Emotional Dominance Is Personal, Not Universal: One Labelled Example Lifts Reading from Chance to 90%**
+> Hamit Soyel. Submitted to *IEEE Transactions on Biometrics, Behavior, and Identity Science*.
 
 ## Summary
 
 A compound facial expression carries an ordering: one emotion dominates and a
 second complements it, so that *happily surprised* and *surprisedly happy* are
 distinct classes in the [iCV-MEFED](https://doi.org/10.1109/ACCESS.2018.2831927)
-dataset. We ask whether that ordering can be read from the face across people
-never seen in training.
+dataset built from the **same two emotions**. We cast dominance reading as a
+*same-emotion two-way test* (one emotion pair at a time; the two classes differ
+only in which emotion dominates, so above-chance accuracy under a
+subject-independent split isolates the ordering from both content and identity).
 
-Casting dominance reading as a two-way task (one emotion pair at a time, the two
-classes containing the *same* emotions and differing only in which one
-dominates), we find:
+- **The ordering does not transfer across strangers.** Across ten
+  representations, the strongest reads dominance at **52.8%** across unseen
+  subjects (95% CI [52.1, 53.6] over 92 subjects and twenty random
+  subject-disjoint partitions), while the **sample-mixed** protocol reports up to
+  **82.6%** on the identical task. Identity leakage inflates apparent readability
+  **more than tenfold** (Spearman rho = +0.94 between mixed accuracy and the
+  leakage gap).
+- **But the ordering is personal, not absent.** A single labelled example per
+  class from the target subject lifts accuracy from chance to **about 90%** (94%
+  with action units), across every representation family and with a trained
+  classifier as well as nearest-prototype matching. Personalizing from the
+  subject's neutral face alone (0-shot) does **not** help (50.4%).
 
-- Across **ten representations** (action units, 3D geometry, GoogLeNet, an
-  expression-pretrained ViT, and the DINOv2 foundation model; linear and RBF),
-  mean **subject-independent accuracy is 50.3%** — chance.
-- The **sample-mixed** protocol (subjects shared between train and test) reports
-  up to **82.6%** on the identical task; the gap grows with model capacity
-  (Spearman ρ = +0.94 between mixed accuracy and the leakage gap).
-- A label-permutation test bounds the genuine cross-subject signal at **~1
-  accuracy point**.
-- Dominance is legible **within** a person (the group-average action-unit
-  profile shifts correctly toward the dominant emotion, mean cosine +0.60) but
-  this trace is too small to decode in **unseen** subjects.
-
-**Conclusion:** most reported dominance readability on this dataset is
-subject-identity leakage, not expression content.
+**Conclusion:** emotional dominance is legible but person-specific, and cheaply
+recovered by one-shot calibration. Most cross-subject dominance readability
+previously reported on this dataset is subject-identity leakage.
 
 ## Contents
 
 | File | Purpose |
 |------|---------|
-| `dominance_analysis.py` | Master script: 10-representation battery (subject-independent + sample-mixed), 21-pair breakdown, group-level action-unit signature, permutation null. Writes `results.json`. |
-| `dominance_extra.py` | t-SNE embeddings, learning curve vs. #subjects, capacity-vs-leakage, 10×21 heatmap, bootstrap CIs. Writes `extra_results.json`. |
-| `generate_figures.py` | Figures 2–4 and the per-pair/AU-signature panels. |
+| `dominance_analysis.py` | Diagnosis: 10-representation battery (subject-independent + sample-mixed), 21-pair breakdown, group-level action-unit signature, permutation null. Writes `results.json`. |
+| `dominance_extra.py` | t-SNE embeddings, learning curve vs. #subjects, capacity-vs-leakage, 10x21 heatmap, bootstrap CIs. Writes `extra_results.json`. |
+| `repeated_splits.py` | Subject-level statistics over twenty random subject-disjoint partitions. Writes `repeated_splits.json`. |
+| `personalization.py` | **Per-subject calibration**: the one-shot calibration curve across the five representation families (nearest-prototype, k=0..3), the trained-classifier corroboration, and the 0-shot neutral-referencing control. Writes `calibration_results.json` and `figures/fig_calibration.png`. |
+| `generate_figures.py` | Diagnosis figures (crossover, heatmap, t-SNE). |
 | `build_fig1.py` | Builds the real-image Figure 1 from iCV-MEFED originals (requires the dataset). |
-| `results.json`, `extra_results.json` | Cached numeric outputs; every value in the paper traces to these. |
 | `features/` | Pre-extracted features and metadata (see below). |
 
 ## Features
@@ -49,15 +50,15 @@ All features are computed once on the same aligned crops.
 
 | File | Shape | Description |
 |------|-------|-------------|
-| `features/fer_combined_X.npy` | (22943, 803) | FER-ViT (768) ⊕ action units (35) |
-| `features/aligned_combined_X.npy` | (22943, 1035) | GoogLeNet (1000) ⊕ action units (35) |
+| `features/fer_combined_X.npy` | (22943, 803) | FER-ViT (768) + action units (35) |
+| `features/aligned_combined_X.npy` | (22943, 1035) | GoogLeNet (1000) + action units (35) |
 | `features/dino_X.npy` | (22943, 768) | DINOv2-base CLS embedding |
-| `features/landmarks3d.npy` | (22943, 204) | 68 × 3 OpenFace landmarks |
-| `features/*_fnames.npy`, `*_y.npy`, `*_subj.npy` | — | filenames, class labels, subject IDs |
-| `features/training.csv`, `validation.csv` | — | OpenFace AU intensities (for the group-level signature) |
+| `features/landmarks3d.npy` | (22943, 204) | 68 x 3 OpenFace landmarks |
+| `features/*_fnames.npy`, `*_y.npy`, `*_subj.npy` | - | filenames, class labels, subject IDs |
+| `features/training.csv`, `validation.csv` | - | OpenFace AU intensities (for the group-level signature) |
 
-Labels are derived from filenames: image index → class `ceil(index/5)` (1–50).
-Subjects `≤ 73` are the Training partition, `> 73` the Validation partition; the
+Labels are derived from filenames: image index -> class `ceil(index/5)` (1-50).
+Subjects `<= 73` are the Training partition, `> 73` the Validation partition; the
 subject-independent split trains on the 64 Training subjects and tests on the 28
 Validation subjects.
 
@@ -66,8 +67,10 @@ Validation subjects.
 ```bash
 pip install -r requirements.txt
 python dominance_analysis.py     # -> results.json  (battery, per-pair, AU signature, permutation)
-python dominance_extra.py        # -> extra_results.json + t-SNE / learning-curve / heatmap figures
-python generate_figures.py       # -> figures 2-4
+python dominance_extra.py        # -> extra_results.json + diagnosis figures
+python repeated_splits.py        # -> repeated_splits.json (subject-level, 20 partitions)
+python personalization.py        # -> calibration_results.json + figures/fig_calibration.png
+python generate_figures.py       # -> remaining diagnosis figures
 ```
 
 `build_fig1.py` additionally needs the raw iCV-MEFED images and is only required
@@ -76,17 +79,17 @@ to regenerate Figure 1.
 ## Data
 
 The iCV-MEFED dataset is the property of its creators (Guo et al., *IEEE Access*
-2018) and must be obtained from them. This repository redistributes only
-derived feature vectors, not the original images.
+2018) and must be obtained from them. This repository redistributes only derived
+feature vectors, not the original images.
 
 ## Citation
 
 ```bibtex
 @article{soyel2026dominance,
-  title   = {Is Emotional Dominance Written on the Face? The Dominant/Complementary
-             Ordering of Compound Expressions Does Not Transfer Across Identities},
+  title   = {Emotional Dominance Is Personal, Not Universal: One Labelled Example
+             Lifts Reading from Chance to 90\%},
   author  = {Soyel, Hamit},
-  journal = {IEEE Transactions on Affective Computing (submitted)},
+  journal = {IEEE Transactions on Biometrics, Behavior, and Identity Science (submitted)},
   year    = {2026}
 }
 ```

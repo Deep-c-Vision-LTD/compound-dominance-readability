@@ -1,0 +1,12 @@
+{
+ "representation": "FER-ViT+AU",
+ "n_splits": 20,
+ "split_mean": 52.75,
+ "split_sd": 0.79,
+ "subject_level_mean": 52.81,
+ "subject_level_ci95": [
+  52.05,
+  53.57
+ ],
+ "n_subjects": 92
+}
