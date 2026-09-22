@@ -3,7 +3,7 @@
 Reproducibility code and features for the paper:
 
 > **Emotional Dominance Is Personal, Not Universal: One Labelled Example Lifts Reading from Chance to 90%**
-> Hamit Soyel. Submitted to *IEEE Transactions on Biometrics, Behavior, and Identity Science*.
+> Hamit Soyel. Submitted to *Image and Vision Computing*.
 
 ## Summary
 
@@ -89,7 +89,7 @@ feature vectors, not the original images.
   title   = {Emotional Dominance Is Personal, Not Universal: One Labelled Example
              Lifts Reading from Chance to 90\%},
   author  = {Soyel, Hamit},
-  journal = {IEEE Transactions on Biometrics, Behavior, and Identity Science (submitted)},
+  journal = {Image and Vision Computing (submitted)},
   year    = {2026}
 }
 ```
